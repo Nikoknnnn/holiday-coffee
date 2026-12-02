@@ -2100,17 +2100,17 @@
         }
       }
 
+      // Fixed target: Christmas 2026, midnight in the visitor's local time zone
+      // (an ISO string without "Z" is parsed as local time).
+      const CHRISTMAS = new Date('2026-12-25T00:00:00');
+
       function updateCountdown() {
         const now = new Date();
-        const year = now.getFullYear();
-        let target = new Date(year, 11, 25);
+        const target = CHRISTMAS;
         if (now >= target) {
-          if (now < new Date(year, 11, 26)) {
-            cdLabel.textContent = 'Merry Christmas! 🎄';
-            ['d', 'h', 'm', 's'].forEach(k => setCd(cdEls[k], 0));
-            return;
-          }
-          target = new Date(year + 1, 11, 25);
+          cdLabel.textContent = 'Merry Christmas! 🎄';
+          ['d', 'h', 'm', 's'].forEach(k => setCd(cdEls[k], 0));
+          return;
         }
         cdLabel.textContent = 'Countdown to Christmas';
         let diff = Math.max(0, Math.floor((target - now) / 1000));
